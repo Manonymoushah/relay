@@ -1,4 +1,5 @@
-import { useChatStore } from "../store/useAuthStore";
+import { useChatStore } from "../store/useChatStore";
+
 import BorderAnimatedContainer from "../components/BorderAnimatedContainer";
 import ProfileHeader from "../components/ProfileHeader";
 import ActiveTabSwitch from "../components/ActiveTabSwitch";
@@ -8,7 +9,8 @@ import ChatContainer from "../components/ChatContainer";
 import NoConversationPlaceholder from "../components/NoConversationPlaceholder";
 
 function ChatPage() {
-  const { logout } = useChatStore();
+  const { activeTab, selectedUser } = useChatStore();
+
   return (
     <div className="relative w-full max-w-6xl h-[800px]">
       <BorderAnimatedContainer>
@@ -30,5 +32,4 @@ function ChatPage() {
     </div>
   );
 }
-
 export default ChatPage;
